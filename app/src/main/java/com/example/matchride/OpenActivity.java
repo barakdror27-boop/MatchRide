@@ -10,7 +10,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentManager;
 
-public class OpenActivity extends AppCompatActivity implements LoginListener {
+public class OpenActivity extends AppCompatActivity implements LoginListener,SignUpListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,10 +43,28 @@ public class OpenActivity extends AppCompatActivity implements LoginListener {
                 .addToBackStack("name")
                 .commit();
     }
+    public void openLogin(){
+        FragmentManager fm = getSupportFragmentManager();
+        fm.beginTransaction()
+                .replace(R.id.openFrame, LoginFragment.class,null)
+                .setReorderingAllowed(true)
+                .addToBackStack("name")
+                .commit();
+    }
 
     @Override
     public void onSignup() {
         openSignUp();
+    }
+
+    @Override
+    public void onLogin() {
+        openLogin();
+    }
+
+    @Override
+    public void onSignUpSuccess() {
+        setContentView(R.layout.activity_welcome);
     }
 }
 

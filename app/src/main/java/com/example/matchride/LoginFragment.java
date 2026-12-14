@@ -82,9 +82,12 @@ public class LoginFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         Button btnGoToSignUp = view.findViewById(R.id.button_register);
         btnGoToSignUp.setOnClickListener(v -> listener.onSignup());
+        Button btnSuccess = view.findViewById(R.id.button_login);
+        btnSuccess.setOnClickListener(v -> listener.onSignUpSuccess());
     }
 }
 
 interface LoginListener {
     void onSignup();
+    void onSignUpSuccess();
 }

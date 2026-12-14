@@ -1,5 +1,6 @@
 package com.example.matchride;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -10,6 +11,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.Spinner;
 
 /**
@@ -27,6 +29,8 @@ public class SignUpFragment extends Fragment {
     // TODO: Rename and change types of parameters
     private String mParam1;
     private String mParam2;
+
+    SignUpListener listener;
 
     public SignUpFragment() {
         // Required empty public constructor
@@ -48,6 +52,15 @@ public class SignUpFragment extends Fragment {
         args.putString(ARG_PARAM2, param2);
         fragment.setArguments(args);
         return fragment;
+    }
+
+    public void onAttach(Context context){
+        super.onAttach(context);
+        if (context instanceof SignUpListener) {
+            listener = (SignUpListener) context;
+        } else {
+            throw new RuntimeException(context + "must implement SignUpListner");
+        }
     }
 
     @Override
@@ -99,5 +112,14 @@ public class SignUpFragment extends Fragment {
         };
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
+        Button btnGoToLogIn = view.findViewById(R.id.button_register);
+        btnGoToLogIn.setOnClickListener(v -> listener.onLogin());
+        Button btnSuccess = view.findViewById(R.id.button_login);
+        btnSuccess.setOnClickListener(v -> listener.onSignUpSuccess());
     }
+}
+
+interface SignUpListener {
+    void onLogin();
+    void onSignUpSuccess();
 }
