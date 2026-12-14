@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">MatchRide</string>
+    <string name="login">התחברות</string>
+    <string name="login_subtitle">התחבר כדי למצוא או להציע טרמפ למשחק</string>
+    <string name="email">אימייל</string>
+    <string name="pass">סיסמה</string>
+    <string name="register">הרשמה</string>
+    <string name="matchride">MatchRide</string>
+    <string name="welcome">Welcome!</string>
+    <string name="logout">Logout</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="dont_have_an_account_yet_sign_up">אין לך עדיין חשבון? הירשם</string>
+    <string name="sign_up">הרשמה</string>
+    <string name="sign_up_subtitle">צור חשבון והצטרף לקהילת האוהדים</string>
+    <string name="already_have_an_account_login">כבר יש לך חשבון? התחבר</string>
+    <string name="name">שם מלא</string>
+    <string name="phone">טלפון (05X-XXXXXXX)</string>
+    <string name="favorite_team">קבוצה אהודה</string>
+    <string-array name="teams">
+        <item>בחר קבוצה…</item>
+        <item>מכבי תל אביב</item>
+        <item>הפועל תל אביב</item>
+        <item>הפועל באר שבע</item>
+        <item>בית"ר ירושלים</item>
+        <item>מכבי נתניה</item>
+        <item>מכבי חיפה</item>
+        <item>בני סכנין</item>
+        <item>מכבי פתח תקווה</item>
+        <item>הפועל חיפה</item>
+        <item>הפועל ירושלים</item>
+        <item>הפועל רמת גן</item>
+        <item>עירוני קריית שמונה</item>
+        <item>הפועל פתח תקווה</item>
+        <item>עירוני טבריה</item>
+    </string-array>
+</resources>

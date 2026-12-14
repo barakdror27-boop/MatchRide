@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="neutral_primary">#F4F4F5</color>
+    <color name="on_neutral_primary">#18181B</color>
+    <color name="card_surface">#18181B</color>
+    <color name="card_stroke">#27272A</color>
+    <color name="input_stroke">#52525B</color>
+    <color name="text_primary">#FAFAFA</color>
+    <color name="text_secondary">#A1A1AA</color>
+</resources>
