@@ -7,12 +7,19 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Spinner;
+import android.util.Patterns;
+import android.widget.Toast;
+import androidx.lifecycle.ViewModelProvider;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -31,6 +38,9 @@ public class SignUpFragment extends Fragment {
     private String mParam2;
 
     SignUpListener listener;
+    private EditText name, email, phone, password;
+    private Spinner spinner;
+    private Button btnSuccess;
 
     public SignUpFragment() {
         // Required empty public constructor
@@ -82,8 +92,15 @@ public class SignUpFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        Spinner spinner = view.findViewById(R.id.spinner_options);
+        Button btnGoToLogIn = view.findViewById(R.id.button_register);
+        btnGoToLogIn.setOnClickListener(v -> listener.onLogin());
+        btnSuccess = view.findViewById(R.id.button_login);
+        btnSuccess.setEnabled(false);
+        name = view.findViewById(R.id.editText_name);
+        email = view.findViewById(R.id.editText_email);
+        phone = view.findViewById(R.id.editText_phone);
+        password = view.findViewById(R.id.editText_password);
+        spinner = view.findViewById(R.id.spinner_options);
         String[] teams = getResources().getStringArray(R.array.teams);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 requireContext(),
@@ -112,10 +129,90 @@ public class SignUpFragment extends Fragment {
         };
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
-        Button btnGoToLogIn = view.findViewById(R.id.button_register);
-        btnGoToLogIn.setOnClickListener(v -> listener.onLogin());
-        Button btnSuccess = view.findViewById(R.id.button_login);
-        btnSuccess.setOnClickListener(v -> listener.onSignUpSuccess());
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View v, int position, long id) {
+                checkFields();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+        AuthViewModel authViewModel = new ViewModelProvider(requireActivity()).get(AuthViewModel.class);
+
+        authViewModel.getAuthUser().observe(getViewLifecycleOwner(), user -> {
+            if (user != null) {
+                listener.onSignUpSuccess();
+            }
+        });
+
+        authViewModel.getErrorMessage().observe(getViewLifecycleOwner(), error -> {
+            if (error != null && !error.isEmpty()) {
+                Toast.makeText(requireContext(), error, Toast.LENGTH_LONG).show();
+            }
+        });
+
+        btnSuccess.setOnClickListener(v -> {
+            String userName = name.getText().toString().trim();
+            String userEmail = email.getText().toString().trim();
+            String userPhone = phone.getText().toString().trim();
+            String userPassword = password.getText().toString().trim();
+
+            if (userName.isEmpty()) {
+                name.setError("יש להזין שם מלא");
+                return;
+            }
+            if (!Patterns.EMAIL_ADDRESS.matcher(userEmail).matches()) {
+                email.setError("כתובת אימייל לא תקינה");
+                return;
+            }
+            if (!userPhone.matches("^05\\d{8}$")) {
+                phone.setError("יש להזין מספר טלפון תקין (05XXXXXXXX)");
+                return;
+            }
+            if (userPassword.length() < 6) {
+                password.setError("הסיסמה חייבת להכיל לפחות 6 תווים");
+                return;
+            }
+            if (spinner.getSelectedItemPosition() == 0) {
+                Toast.makeText(requireContext(), "יש לבחור קבוצה", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            String favoriteTeam = spinner.getSelectedItem().toString();
+            authViewModel.register(userName, userEmail, userPhone, userPassword, favoriteTeam);
+        });
+        TextWatcher watcher = new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                checkFields();
+            }
+        };
+        name.addTextChangedListener(watcher);
+        email.addTextChangedListener(watcher);
+        phone.addTextChangedListener(watcher);
+        password.addTextChangedListener(watcher);
+    }
+
+    private void checkFields() {
+        boolean allFilled = !name.getText().toString().trim().isEmpty()
+                && !email.getText().toString().trim().isEmpty()
+                && !phone.getText().toString().trim().isEmpty()
+                && !password.getText().toString().trim().isEmpty()
+                && spinner.getSelectedItemPosition() != 0;
+        btnSuccess.setEnabled(allFilled);
     }
 }
 

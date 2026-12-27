@@ -7,10 +7,16 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
+import android.util.Patterns;
+import android.widget.Toast;
+import androidx.lifecycle.ViewModelProvider;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -67,6 +73,7 @@ public class LoginFragment extends Fragment {
         if (getArguments() != null) {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
+
         }
     }
 
@@ -82,8 +89,57 @@ public class LoginFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         Button btnGoToSignUp = view.findViewById(R.id.button_register);
         btnGoToSignUp.setOnClickListener(v -> listener.onSignup());
+        AuthViewModel authViewModel = new ViewModelProvider(requireActivity()).get(AuthViewModel.class);
+
+        authViewModel.getAuthUser().observe(getViewLifecycleOwner(), user -> {
+            if (user != null) {
+                listener.onSignUpSuccess();
+            }
+        });
+
+        authViewModel.getErrorMessage().observe(getViewLifecycleOwner(), error -> {
+            if (error != null && !error.isEmpty()) {
+                Toast.makeText(requireContext(), error, Toast.LENGTH_LONG).show();
+            }
+        });
+        EditText email = view.findViewById(R.id.editText_email);
+        EditText password = view.findViewById(R.id.editText_password);
         Button btnSuccess = view.findViewById(R.id.button_login);
-        btnSuccess.setOnClickListener(v -> listener.onSignUpSuccess());
+        btnSuccess.setOnClickListener(v -> {
+            String userEmail = email.getText().toString().trim();
+            String userPassword = password.getText().toString().trim();
+
+            if (!Patterns.EMAIL_ADDRESS.matcher(userEmail).matches()) {
+                email.setError("כתובת אימייל לא תקינה");
+                return;
+            }
+            if (userPassword.length() < 6) {
+                password.setError("הסיסמה חייבת להכיל לפחות 6 תווים");
+                return;
+            }
+
+            authViewModel.login(userEmail, userPassword);
+        });        btnSuccess.setEnabled(false);
+        TextWatcher watcher = new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                boolean isReady = !email.getText().toString().trim().isEmpty()
+                        && !password.getText().toString().trim().isEmpty();
+                btnSuccess.setEnabled(isReady);
+            }
+        };
+        email.addTextChangedListener(watcher);
+        password.addTextChangedListener(watcher);
     }
 }
 

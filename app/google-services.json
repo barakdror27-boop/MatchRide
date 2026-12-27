@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "423313848129",
+    "project_id": "myapplication-8d9c15a7",
+    "storage_bucket": "myapplication-8d9c15a7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:423313848129:android:1536bd991bdc4b5e4613c0",
+        "android_client_info": {
+          "package_name": "com.example.matchride"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBesEkWDAAJ9wTetCWr23DNAMzIgBUKmh4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

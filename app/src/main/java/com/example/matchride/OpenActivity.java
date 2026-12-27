@@ -1,5 +1,6 @@
 package com.example.matchride;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -9,12 +10,19 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentManager;
+import androidx.lifecycle.ViewModelProvider;
 
 public class OpenActivity extends AppCompatActivity implements LoginListener,SignUpListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AuthViewModel authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+        if (authViewModel.getCurrentUser() != null) {
+            startActivity(new Intent(this, WelcomeActivity.class));
+            finish();
+            return;
+        }
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_open);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -64,7 +72,8 @@ public class OpenActivity extends AppCompatActivity implements LoginListener,Sig
 
     @Override
     public void onSignUpSuccess() {
-        setContentView(R.layout.activity_welcome);
+        startActivity(new Intent(this,WelcomeActivity.class));
+        finish();
     }
 }
 
